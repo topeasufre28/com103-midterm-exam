@@ -1,0 +1,85 @@
+# Sports List
+sports = [
+    ["Basketball", "Team"],
+    ["Volleyball", "Team"],
+    ["Badminton", "Individual"],
+    ["Chess", "Individual"],
+    ["Table Tennis", "Individual"]
+]
+
+# Input Section and Coordinator
+section_name = input("Enter your class section: ")
+coordinator = input("Enter coordinator's name: ")
+
+# Display Sports
+print()
+print("==========================================")
+print("   INTRAMURALS -- SPORTS EVENTS")
+print("==========================================")
+for idx in range(5):
+    print(" ", idx + 1, ".", sports[idx][0], " " * (12 - len(sports[idx][0])), "[", sports[idx][1], "]")
+print("==========================================")
+print()
+
+# Storage for games
+game_sport = []
+game_category = []
+game_opponent = []
+game_result = []
+game_points = []
+total_points = 0
+
+# Collect 4 Games
+for game_count in range(1, 5):
+    print("--- GAME", game_count, "---")
+    sport_num = int(input("Sport number (0 to skip): "))
+
+    if sport_num == 0:
+        print()
+        continue
+
+    if sport_num >= 1 and sport_num <= 5:
+        opponent = input("Opposing section: ")
+        result = input("Result (W/L): ").upper()
+
+        if result == "W":
+            pts = 3
+            res_text = "WIN"
+        else:
+            pts = 0
+            res_text = "LOSS"
+
+        total_points = total_points + pts
+
+        game_sport.append(sports[sport_num - 1][0])
+        game_category.append(sports[sport_num - 1][1])
+        game_opponent.append(opponent)
+        game_result.append(res_text)
+        game_points.append(pts)
+    else:
+        print("Invalid sport number! Skipping...")
+    print()
+
+# Display Results
+print("=============================================")
+print("     ", section_name, " -- GAME RESULTS BOARD")
+print("=============================================")
+print("Coordinator :", coordinator)
+print("---------------------------------------------")
+
+for display_idx in range(len(game_sport)):
+    print("[", display_idx + 1, "]", game_sport[display_idx], " " * (12 - len(game_sport[display_idx])), "[", game_category[display_idx], "]")
+    print("    vs", game_opponent[display_idx], " " * (8 - len(game_opponent[display_idx])), "|  Result:", game_result[display_idx], " " * (4 - len(game_result[display_idx])), "|  Points:", game_points[display_idx])
+    print()
+
+if total_points >= 9:
+    standing = "GOLD CONTENDER"
+elif total_points >= 6:
+    standing = "SILVER PUSH"
+else:
+    standing = "KEEP FIGHTING!"
+
+print("---------------------------------------------")
+print("Total Points   :", total_points)
+print("Standing       :", standing)
+print("=============================================")
